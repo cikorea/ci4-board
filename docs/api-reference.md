@@ -84,7 +84,7 @@ POST /api/v1/auth/login
 ```json
 {
     "login_id": "admin",
-    "password": "admin1234"
+    "password": "비밀번호"
 }
 ```
 

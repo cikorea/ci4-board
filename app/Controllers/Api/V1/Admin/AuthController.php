@@ -37,7 +37,7 @@ class AuthController extends BaseAdminApiController
                 required: ['login_id', 'password'],
                 properties: [
                     new OA\Property(property: 'login_id', type: 'string', example: 'admin'),
-                    new OA\Property(property: 'password', type: 'string', example: 'admin1234'),
+                    new OA\Property(property: 'password', type: 'string', example: 'your-password'),
                 ]
             )
         ),
