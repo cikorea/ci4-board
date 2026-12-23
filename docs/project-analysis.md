@@ -365,9 +365,9 @@ composer test
 
 | 항목 | 값 |
 |------|----|
-| 관리자 ID | admin |
-| 관리자 PW | admin1234 |
 | 기본 게시판 | 13개 (notice~ci) |
+
+관리자 계정은 `php spark admin:create <아이디>` 로 만든다.
 
 ---
 

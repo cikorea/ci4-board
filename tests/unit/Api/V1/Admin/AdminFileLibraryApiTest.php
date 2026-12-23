@@ -3,6 +3,7 @@
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\FeatureTestTrait;
 use CodeIgniter\Test\DatabaseTestTrait;
+use Tests\Support\Database\Seeds\TestAdminSeeder;
 
 /**
  * 관리자 파일 라이브러리 API 통합 테스트
@@ -22,7 +23,7 @@ final class AdminFileLibraryApiTest extends CIUnitTestCase
     protected $migrate     = true;
     protected $migrateOnce = true;
     protected $refresh     = false;
-    protected $seed        = 'App\Database\Seeds\InitialSeeder';
+    protected $seed        = TestAdminSeeder::class;
 
     private const SECRET = 'test-secret-for-admin-library-minimum32chars!!!';
 
@@ -73,7 +74,7 @@ final class AdminFileLibraryApiTest extends CIUnitTestCase
         $result = $this->withBodyFormat('json')
                        ->post('/api/admin/v1/auth/login', [
                            'login_id' => 'admin',
-                           'password' => 'admin1234',
+                           'password' => TestAdminSeeder::PASSWORD,
                        ]);
         return json_decode($result->getJSON(), true)['data']['access_token'];
     }

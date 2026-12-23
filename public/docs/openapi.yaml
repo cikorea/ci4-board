@@ -169,7 +169,7 @@ paths:
                   example: admin
                 password:
                   type: string
-                  example: admin1234
+                  example: your-password
               type: object
       responses:
         '200':

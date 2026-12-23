@@ -162,12 +162,6 @@ jobs:
             PRIMARY KEY (`idx`),
             UNIQUE KEY `uq_stats_daily__stat_date` (`stat_date`)
           ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-          INSERT IGNORE INTO `tb_admin_users`
-            (user_id, super_secured_password, name, nickname, email, role, status, timestamp_insert, client_ip_insert)
-          VALUES
-            ('admin', '$2y$10$KWBtrJdLYO1SnoqByIdv4uh2mcybue05.hbndjORkktBErGnPJxOe',
-             '관리자', 'admin', 'admin@localhost', 'superadmin', 1, UNIX_TIMESTAMP(), '127.0.0.1');
           SQL
 
       - name: Run PHPStan

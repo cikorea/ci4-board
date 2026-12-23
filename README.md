@@ -189,17 +189,15 @@ php spark migrate
 # Admin DB 마이그레이션
 php spark migrate -g admin
 
-# 초기 데이터 (회원 그룹, 관리자 계정, 게시판, 사이트 설정)
+# 초기 데이터 (회원 그룹, 게시판, 사이트 설정)
 php spark db:seed InitialSeeder
+
+# 관리자 계정 (아이디는 원하는 값으로)
+php spark admin:create myadmin
 ```
 
-초기 관리자 계정:
-
-| 항목 | 값 |
-|------|----|
-| 아이디 | `admin` |
-| 비밀번호 | `admin1234` |
-| 로그인 경로 | `POST /api/admin/v1/auth/login` |
+관리자는 `admin:create` 가 만든다. 무작위 비밀번호를 한 번만 출력하므로 바로 저장한다.
+잃어버리면 `php spark admin:create <아이디> --reset` 으로 다시 발급한다.
 
 > **⚠️ 보안 주의:** 운영 환경에서는 로그인 후 즉시 비밀번호를 변경하고, `jwt.secret`을 반드시 변경하세요.
 
@@ -466,7 +464,7 @@ server {
 
 - `CI_ENVIRONMENT`를 `production`으로 변경
 - `jwt.secret`을 충분히 긴 랜덤 문자열로 변경
-- 초기 관리자 비밀번호(`admin1234`) 즉시 변경
+- 관리자는 `php spark admin:create` 로만 만들고, 출력된 비밀번호를 안전하게 보관
 - `.env` 파일이 웹에 노출되지 않도록 확인
 - `writable/` 디렉토리 권한 최소화
 
